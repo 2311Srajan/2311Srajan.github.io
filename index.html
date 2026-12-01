@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srajan Mishra · Portfolio</title>
+<meta name="description" content="Srajan Mishra — Software Engineer building backends, distributed systems and GenAI tools.">
+<meta property="og:title" content="Srajan Mishra · Software Engineer">
+<meta property="og:description" content="Backend, distributed systems & GenAI — live projects, benchmarks and code.">
+<meta property="og:image" content="https://2311srajan.github.io/assets/og.png">
+<meta property="og:url" content="https://2311srajan.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090e1c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='%2322d3ee' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineer's console, calm and precise
+   IDEA: a live system dashboard — the portfolio behaves like a monitoring screen for his work
+   PICTURE: a drifting node graph (distributed services) behind a terminal that types his roles
+   COLOUR and TYPE: deep navy field, cyan lead, violet support, mint for "healthy" metrics; Inter + JetBrains Mono
+   LAYOUT: full-bleed hero, metric strip, project panels, timeline, skills, contact band */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f5f7fb,#090e1c);--bg2:light-dark(#ffffff,#0f172a);--ink:light-dark(#0b1120,#e2e8f0);
+ --mut:light-dark(#475569,#94a3b8);--line:light-dark(#d9e0ea,#1e293b);
+ --cy:light-dark(#0891b2,#22d3ee);--vi:light-dark(#7c3aed,#a78bfa);--mi:light-dark(#059669,#34d399)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:18px;align-items:center;padding:14px max(5vw,16px);
+ background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:800;text-decoration:none;margin-right:auto}
+nav .logo span{color:var(--cy)}
+nav a.l{text-decoration:none;color:var(--mut);font-size:15px;padding:10px 2px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;
+ text-decoration:none;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:15px;color:var(--ink);transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cy)}
+.btn.pri{background:var(--cy);color:#04121a;border-color:var(--cy)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 64px);display:grid;align-items:center;
+ background:radial-gradient(60% 70% at 85% 15%,color-mix(in srgb,var(--cy) 22%,transparent),transparent 70%),
+ radial-gradient(50% 60% at 20% 100%,color-mix(in srgb,var(--vi) 20%,transparent),transparent 70%)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.hi{color:var(--mut);font-size:20px;margin:0}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.02;margin:6px 0 14px;letter-spacing:-.02em}
+.type{font-size:clamp(18px,2.2vw,24px);color:var(--cy);min-height:1.6em}
+.type::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:4px;background:var(--cy);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--mut);font-size:17px;max-width:56ch;margin:16px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-top:26px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mi);box-shadow:0 0 0 0 var(--mi);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.term{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px color-mix(in srgb,var(--cy) 45%,transparent);
+ animation:float 6s ease-in-out infinite;background:#090e1c}
+.term img{display:block;width:100%;height:auto}
+@keyframes float{50%{transform:translateY(-10px)}}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.m{background:var(--bg2);padding:28px clamp(16px,3vw,36px)}
+.m b{display:block;font-size:clamp(30px,4vw,46px);line-height:1.1;font-weight:800;color:var(--cy);white-space:nowrap}
+.m:nth-child(2) b{color:var(--mi)}.m:nth-child(3) b{color:var(--vi)}
+.m span{color:var(--mut);font-size:14px}
+h2{font-size:clamp(32px,4.2vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-.015em;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 40px;max-width:60ch}
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;margin-bottom:64px}
+.proj:nth-child(even) .shot{order:2}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:transform .4s,box-shadow .4s}
+.shot img{display:block;width:100%;height:auto}
+.proj:hover .shot{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 60px -24px color-mix(in srgb,var(--c,var(--cy)) 60%,transparent)}
+.proj h3{font-size:28px;margin:0 0 8px;line-height:1.15}
+.proj p{color:var(--mut);margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
+.kv{display:flex;flex-wrap:wrap;gap:22px;margin:0 0 22px}
+.kv div b{display:block;font-size:22px;color:var(--c,var(--cy))}
+.kv div span{font-size:13px;color:var(--mut)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mini{display:block;text-decoration:none;padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);transition:border-color .25s,transform .25s}
+.mini:hover{border-color:var(--vi);transform:translateY(-4px)}
+.mini b{display:block;font-size:17px;margin-bottom:6px}
+.mini span{font-size:14px;color:var(--mut)}
+/* timeline */
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:28px;display:grid;gap:36px}
+.tl>div{position:relative}
+.tl>div::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cy)}
+.tl h3{margin:0;font-size:20px}.tl .when{font-size:14px;color:var(--cy)}
+.tl p{margin:6px 0 0;color:var(--mut)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk h3{font-size:15px;margin:0 0 12px;color:var(--mut);font-weight:600}
+/* contact */
+.contact{text-align:center;background:radial-gradient(60% 80% at 50% 100%,color-mix(in srgb,var(--vi) 25%,transparent),transparent 70%)}
+.contact h2{font-size:clamp(36px,5.5vw,64px)}
+.contact .ctas{justify-content:center;margin-top:28px}
+.addr{color:var(--mut);margin-top:16px;font-size:15px}
+footer{padding:28px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.hgrid,.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.more,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav a.l{display:none}.more,.skills{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#top">srajan<span>.dev</span></a>
+ <a class="l" href="#work">Work</a><a class="l" href="#experience">Experience</a><a class="l" href="#skills">Skills</a>
+ <a class="btn pri" href="#contact">Hire me</a>
+</nav>
+
+<header class="hero band" id="top">
+ <canvas id="net" aria-hidden="true"></canvas>
+ <div class="wrap hgrid">
+  <div>
+   <p class="hi">Hi, I'm</p>
+   <h1>Srajan Mishra</h1>
+   <div class="type mono" id="type" aria-label="Backend Engineer, Distributed Systems Builder, GenAI Developer">&gt; Backend Engineer</div>
+   <p class="lead">I build backends that stay fast and correct under real traffic — from a microservices booking platform holding 820 req/s with zero double-bookings, to ML tools that predict hospital wait times.</p>
+   <div class="ctas">
+    <a class="btn pri" href="#work">See my work →</a>
+    <a class="btn" href="https://github.com/2311Srajan">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/srajanmishra23">LinkedIn</a>
+   </div>
+   <div class="status"><span class="dot"></span> Available now · Indore, India · open to relocation</div>
+  </div>
+  <div class="term"><img src="assets/linkedin-intro.gif" alt="Animated terminal showing Srajan's stack and benchmark results" width="800" height="800"></div>
+ </div>
+</header>
+
+<section class="metrics" aria-label="Key results">
+ <div class="m"><b data-n="820">820</b><span>req/s peak · Flight System</span></div>
+ <div class="m"><b data-n="9.23" data-d="2">9.23</b><span>ms p95 · Waitless AI API</span></div>
+ <div class="m"><b data-n="0.842" data-d="3">0.842</b><span>AUC · Credit Risk Pipeline</span></div>
+ <div class="m"><b data-n="3">3</b><span>projects live on the web</span></div>
+</section>
+
+<section class="band" id="work"><div class="wrap">
+ <h2 class="rv">Selected work</h2>
+ <p class="sub rv">Three live systems I designed and built end to end — try them, then read the code.</p>
+ <div id="projects"></div>
+ <h3 class="rv" style="font-size:22px;margin:8px 0 18px">More builds</h3>
+ <div class="more" id="more"></div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+ <h2 class="rv">Experience &amp; education</h2>
+ <p class="sub rv">Hands-on industry work alongside formal CS training.</p>
+ <div class="tl">
+  <div class="rv"><span class="when mono">Feb 2026 – Aug 2026</span><h3>Software Development Intern · Kodnest Technologies</h3>
+   <p>Bengaluru, on-site. Contributed to industry projects with experienced engineers using Java, MySQL and frontend technologies; manual testing and defect fixing before release.</p></div>
+  <div class="rv"><span class="when mono">Nov 2026</span><h3>Build for Bharat Hackathon · Scaler</h3>
+   <p>Solo entry. Cleared Round 1 with BolRegister, a voice-first register for ASHA health workers, and shipped a live build for Round 2.</p></div>
+  <div class="rv"><span class="when mono">2026 – 2028</span><h3>M.Tech, Computer Science &amp; Engineering</h3>
+   <p>Global University Institute of Technology, Gwalior (in progress).</p></div>
+  <div class="rv"><span class="when mono">2025</span><h3>B.Tech, Computer Science &amp; Engineering</h3>
+   <p>Barkatullah University Institute of Technology (BUIT), Bhopal.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2 class="rv">Toolkit</h2>
+ <p class="sub rv">What I reach for, grouped by where it sits in the stack.</p>
+ <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <h2 class="rv">Let's build something reliable.</h2>
+ <p class="sub rv" style="margin-inline:auto">Open to SDE, Backend and GenAI roles. Immediate joiner, happy to relocate.</p>
+ <div class="ctas rv">
+  <button class="btn pri" id="copy" type="button">Copy email</button>
+  <a class="btn" href="mailto:09srajanmishra@gmail.com">Send an email</a>
+  <a class="btn" href="https://linkedin.com/in/srajanmishra23">Message on LinkedIn</a>
+ </div>
+ <p class="addr mono">09srajanmishra@gmail.com · +91 94246 17416</p>
+</div></section>
+
+<footer>© 2026 Srajan Mishra · Built from scratch, hosted on GitHub Pages</footer>
+
+<script>
+{
+const P=[
+ {t:"Distributed Flight System",c:"#22d3ee",img:"assets/featured-distributed-flight-system.png",u:"https://github.com/2311Srajan/Distributed-Flight-System",lv:"https://2311srajan.github.io/Distributed-Flight-System/",
+  d:"Microservices flight booking and tracking platform. A Kotlin + Spring Boot booking service on PostgreSQL guarantees no seat is ever sold twice, proven by a CI test where 50 concurrent requests produce exactly one booking. The Aasmaan web app adds live aircraft over India, seat-map booking and a Hindi/English AI copilot.",
+  k:[["820","req/s peak"],["~45 ms","p95 latency"],["0.00%","errors at 1,000 VUs"]],s:["Kotlin","Spring Boot","PostgreSQL","Docker Compose","GitHub Actions","k6","JUnit"]},
+ {t:"Waitless AI",c:"#34d399",img:"assets/featured-waitless-ai.png",u:"https://github.com/2311Srajan/Waitless-AI",lv:"https://2311srajan.github.io/Waitless-AI/",
+  d:"Queue intelligence for hospitals and clinics: predicts how long a patient will wait from people ahead, service rate and time of day. React dashboard and Flutter client over a Spring Boot API with a Python ML service.",
+  k:[["9.23 ms","API p95"],["25+","automated tests"],["Flutter","mobile client"]],s:["React","Flutter","Spring Boot","Python ML","PostgreSQL","Docker","Cypress","Selenium"]},
+ {t:"BolRegister",c:"#a78bfa",img:"assets/featured-bolregister.png",u:"https://github.com/2311Srajan/bolregister",lv:"https://2311srajan.github.io/bolregister/",
+  d:"Speak one sentence in Hindi, Hinglish or English and get a structured maternal & newborn record, read back aloud for confirmation. A rule-based parser is cross-checked by Gemini, and names and phone numbers are stripped before anything reaches the LLM. Built solo for Scaler's Build for Bharat.",
+  k:[["19/19","tests passing"],["3","languages"],["Round 1","cleared"]],s:["JavaScript","Gemini / Gemini Nano","Web Speech API","Cloudflare Workers","PWA"]}
+];
+const M=[
+ ["Credit Risk Analytics Pipeline","Hive · SAS · R · VBA — AUC 0.842, Gini 0.684 on 100k accounts","Credit-Risk-Analytics-Pipeline"],
+ ["AI Resume Analyzer","Flask · GPT-4 API · AWS EC2 — scores resumes against job descriptions","AI-Resuyme-Analyzer-with-LLM-"],
+ ["Employee & Payroll System","Java · Spring Boot · MySQL — SAP-style HR and payroll","SAP-Style-Employee-Payroll-System"],
+ ["Online Coding Judge","Python · Flask · MySQL — submit, run and grade code","Online-Coding-Judge"],
+ ["Sentiment & Intent Classifier","PyTorch · Hugging Face Transformers","Sentiment-Intent-Classifier-using-PyTorch-Hugging-Face-Transformers-"],
+ ["CPU Scheduling Simulator","C++ — simulates OS process-scheduling algorithms","CPU-scheduling-simulator-Operating-System-"]
+];
+const S=[["Languages",["Java","Kotlin","Python","C++","JavaScript","TypeScript","SQL"]],
+ ["Backend",["Spring Boot","Flask","Node / Express","REST APIs","PostgreSQL","MySQL","MongoDB"]],
+ ["AI & Data",["PyTorch","TensorFlow","scikit-learn","GPT-4 API","Power BI","Tableau","Excel"]],
+ ["Cloud & Ops",["Docker","Kubernetes","AWS EC2","Azure","GitHub Actions","Linux","k6 · Cypress"]]];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("projects").innerHTML=P.map(p=>`<article class="proj rv" style="--c:${p.c}">
+ <a class="shot" href="${p.u}"><img src="${p.img}" alt="${esc(p.t)} preview" loading="lazy" width="1200" height="627"></a>
+ <div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
+ <div class="kv">${p.k.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>
+ <ul class="tags">${p.s.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+ <div class="ctas"><a class="btn pri" href="${p.lv}">Live demo ↗</a><a class="btn" href="${p.u}">Code ↗</a></div></div></article>`).join("");
+document.getElementById("more").innerHTML=M.map(m=>`<a class="mini rv" href="https://github.com/2311Srajan/${m[2]}"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></a>`).join("");
+document.getElementById("sk").innerHTML=S.map(g=>`<div class="sk rv"><h3>${esc(g[0])}</h3><ul class="tags">${g[1].map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// reveal + count-up
+const count=el=>{const n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||"",t0=performance.now();
+ const f=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(d)+(k===1?s:"");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if("IntersectionObserver" in window&&!reduce){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.dataset.n)count(e.target);io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll(".rv,.m b").forEach(el=>io.observe(el));
+}else document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
+
+// typing roles
+const roles=["Backend Engineer","Distributed Systems Builder","GenAI Developer","Java · Kotlin · Python"],ty=document.getElementById("type");
+if(!reduce){let r=0,i=0,del=false;const tick=()=>{const w=roles[r];i+=del?-1:1;ty.textContent="> "+w.slice(0,i);
+ let d=del?40:85;if(!del&&i===w.length){del=true;d=1600}else if(del&&i===0){del=false;r=(r+1)%roles.length;d=300}setTimeout(tick,d)};setTimeout(tick,1200)}
+
+// node network canvas
+const cv=document.getElementById("net"),cx=cv.getContext("2d");let pts=[],W=0,H=0;
+const size=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0);
+ const n=Math.round(Math.min(70,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const draw=()=>{cx.clearRect(0,0,W,H);const dark=getComputedStyle(document.body).color.startsWith("rgb(2");
+ for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+  if(d<140){cx.strokeStyle=`rgba(${dark?"34,211,238":"8,145,178"},${(1-d/140)*.35})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ for(const p of pts){cx.fillStyle=p.x/W>.5?(dark?"#a78bfa":"#7c3aed"):(dark?"#22d3ee":"#0891b2");cx.beginPath();cx.arc(p.x,p.y,2.2,0,7);cx.fill()}
+ if(!reduce)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+
+document.getElementById("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("09srajanmishra@gmail.com");e.target.textContent="Copied ✓"}catch{e.target.textContent="09srajanmishra@gmail.com"}});
+}
+</script>
+</body>
+</html>
