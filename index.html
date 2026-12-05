@@ -210,6 +210,46 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 .mshot img{display:block;width:100%;height:auto}
 .honest{font-size:13px;color:var(--dim);border-left:2px solid var(--line);padding-left:12px;margin-top:10px}
 
+/* portrait + particles */
+#fx{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.port{position:absolute;z-index:2;right:calc(var(--pad) + 2vw);top:50%;transform:translateY(-55%);width:clamp(240px,26vw,380px);aspect-ratio:4/5}
+.port .fr{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease-out;background:#18181b}
+.port img{width:100%;height:100%;object-fit:cover;display:block}
+.port .ini{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(110px,12vw,170px);color:var(--red);background:radial-gradient(circle at 50% 30%,#2a1512,#0d0d10)}
+.port .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,12,.85),transparent 40%)}
+.port .cap{position:absolute;z-index:2;left:16px;bottom:14px;right:16px;font-size:14px;color:#e4e4e7}
+.port .cap b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-size:30px;font-weight:400;line-height:1;color:#fff}
+.chip{position:absolute;z-index:3;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(20,20,24,.85);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.chip i{font-style:normal;color:var(--c)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.bill::after{z-index:1}
+.bill .info,.dots,.maturity{z-index:3}
+.pcast{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.pcast .av2{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;background:#2a1512;display:grid;place-items:center;font-family:"Bebas Neue",Impact,sans-serif;color:var(--red);font-size:28px}
+.pcast .av2 img{width:100%;height:100%;object-fit:cover}
+#open .pic{width:120px;height:120px;border-radius:50%;overflow:hidden;margin:0 auto 8px;box-shadow:0 0 0 3px var(--red),0 0 60px rgba(255,77,61,.5);opacity:0;animation:fadein 1s 3.6s forwards}
+#open .pic img{width:100%;height:100%;object-fit:cover}
+/* play intro reel */
+#reel{position:fixed;inset:0;z-index:95;background:#000;display:none}
+#reel.on{display:block}
+#reel .bars{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+#reel .bars span{flex:1;height:3px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+#reel .bars i{display:block;height:100%;width:0;background:#fff}
+#reel .sl{position:absolute;inset:0;display:grid;align-content:center;padding:60px max(8vw,20px);opacity:0;transition:opacity .6s}
+#reel .sl.on{opacity:1}
+#reel .sl .art,#reel .sl .art svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#reel .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.4));z-index:0}
+#reel .sl>div:not(.art){position:relative;z-index:1;max-width:760px}
+#reel h2{font-size:clamp(56px,10vw,130px);line-height:.88;margin:8px 0 16px}
+#reel p{font-size:clamp(17px,2vw,22px);color:#e4e4e7;margin:0}
+#reel .rc{position:absolute;z-index:3;bottom:20px;right:20px;display:flex;gap:8px}
+#reel .rc button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:6px;padding:10px 14px;cursor:pointer;font-size:14px}
+.reel-btn{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:600}
+/* resume */
+.resume{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:center}
+.resume iframe{width:100%;aspect-ratio:1/1.3;border:1px solid var(--line);border-radius:8px;background:#fff}
+@media (max-width:1000px){.port,.chip{display:none}}
+@media (max-width:900px){.resume{grid-template-columns:minmax(0,1fr)}}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -238,6 +278,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 <div id="open" role="dialog" aria-label="Intro">
  <div class="studio">2311 Studios presents</div>
  <div class="title">
+  <div class="pic" id="openPic" hidden></div>
   <div class="big disp">SRAJAN</div>
   <div class="tag">The Series · Software Engineer</div>
   <div class="play"><button class="btn w" id="openPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>Play</button></div>
@@ -258,12 +299,16 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
  <a class="l" href="#top">Home</a><a class="l" href="#originals">Originals</a><a class="l" href="#seasons">Seasons</a><a class="l" href="#genres">Skills</a><a class="l" href="#finale">Contact</a>
  <div class="sp">
   <a class="l" href="https://github.com/2311Srajan" style="display:block">GitHub</a>
+  <button class="reel-btn" id="reelBtn" type="button">▶ Play Intro</button>
   <button class="who-btn" id="whoBtn" type="button" aria-label="Switch profile"><span id="whoAv"></span><span class="nm" id="whoNm"></span> ▾</button>
  </div>
 </nav>
 
 <header class="bill" id="top">
  <div id="billArt"></div>
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <div class="port" id="port" aria-hidden="true"><div class="fr" id="portFr"><span class="ini disp">SM</span></div><div class="cap"><b>Srajan Mishra</b>Software Engineer · Indore</div></div>
+ <div id="chips" aria-hidden="true"></div>
  <div class="info" id="billInfo" aria-live="polite"></div>
  <div class="dots" id="dots" role="group" aria-label="Featured Originals"></div>
  <div class="maturity">U/A · Built for production</div>
@@ -275,6 +320,8 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
  <span>© 2026 Srajan Mishra · An original series, hand-built and streaming on GitHub Pages.</span>
  <span>Inspired by streaming UIs. Not affiliated with any streaming service.</span>
 </footer>
+
+<div id="reel" role="dialog" aria-modal="true" aria-label="Play intro highlight reel"><div class="bars" id="rbars"></div><div id="rslides"></div><div class="rc"><button type="button" id="rprev" aria-label="Previous">‹ Prev</button><button type="button" id="rpause">❚❚ Pause</button><button type="button" id="rnext" aria-label="Next">Next ›</button><button type="button" id="rclose">✕ Close</button></div></div>
 
 <dialog id="modal" aria-labelledby="mTitle"></dialog>
 
@@ -379,9 +426,9 @@ const AWARDS=[["🏆","Build for Bharat — Round 1 cleared","Scaler hackathon, 
  ["📊","Data Analytics · Excel · SQL","Certifications"],
  ["☕","Java · Python (LearnTube)","Language certifications"]];
 const PROFILES={
- recruiter:{nm:"Recruiter",em:"💼",bg:"#ff4d3d",note:"Results first",order:["continue","pilot","originals","top","seasons","genres","awards"]},
- engineer:{nm:"Engineer",em:"⌨️",bg:"#2563eb",note:"Code & benchmarks",order:["originals","top","genres","more","seasons","pilot","awards"]},
- curious:{nm:"Just curious",em:"🍿",bg:"#16a34a",note:"The whole story",order:["pilot","seasons","originals","more","genres","awards"]}
+ recruiter:{nm:"Recruiter",em:"💼",bg:"#ff4d3d",note:"Results first",order:["continue","pilot","originals","top","seasons","resume","genres","awards"]},
+ engineer:{nm:"Engineer",em:"⌨️",bg:"#2563eb",note:"Code & benchmarks",order:["originals","top","genres","more","seasons","pilot","resume","awards"]},
+ curious:{nm:"Just curious",em:"🍿",bg:"#16a34a",note:"The whole story",order:["pilot","seasons","originals","more","genres","awards","resume"]}
 };
 
 /* ============ ART (original generative posters) ============ */
@@ -439,10 +486,10 @@ const SECT={
  more:()=>rail("more","More Builds · From the Archive","Browse",MORE.map(s=>card(s)).join("")),
  top:()=>rail("top","Top 5 Picks for Hiring Teams Today","Ranked",[...SHOWS,MORE[0]].map((s,i)=>`<button class="top" type="button" data-open="${s.id}" aria-label="Number ${i+1}: ${esc(s.t)}"><span class="n" aria-hidden="true">${i+1}</span><span class="pst">${art(s,400,600,2)}<span class="disp">${esc(s.t)}</span></span></button>`).join("")),
  pilot:()=>`<section class="band rv" id="pilot" aria-labelledby="pilot-h"><div class="pilot"><div>
-  <div class="ep">S1 · E1 — The Pilot</div><h2 class="bigh disp" id="pilot-h">Previously, on Srajan…</h2>
+  <div class="pcast"><span class="av2" data-pic>SM</span><div class="ep">S1 · E1 — The Pilot</div></div><h2 class="bigh disp" id="pilot-h">Previously, on Srajan…</h2>
   <p>A CSE graduate from Bhopal who'd rather prove a system works than claim it does. I build backends that stay fast and correct under real traffic — a booking platform that held 820 req/s with zero double-bookings, an ML service that predicts hospital wait times, and GenAI tools for frontline health workers and SAP support desks.</p>
   <p>Every project here is live. Press play, then read the code.</p>
-  <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn w" href="#originals">${playIco}Watch the Originals</a><a class="btn g" href="https://linkedin.com/in/srajanmishra23" target="_blank" rel="noopener">LinkedIn</a></div></div>
+  <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn w" href="#originals">${playIco}Watch the Originals</a><button class="btn g" type="button" onclick="__reel()">▶ Play Intro</button><a class="btn g" href="https://linkedin.com/in/srajanmishra23" target="_blank" rel="noopener">LinkedIn</a></div></div>
   <aside class="cast" aria-label="Cast & details"><dl>
    <dt>Starring</dt><dd>Srajan Mishra</dd><dt>Role</dt><dd>Software Engineer · Backend · GenAI</dd>
    <dt>Filmed in</dt><dd>Indore, India — open to relocation</dd><dt>Availability</dt><dd style="color:var(--grn)">● Immediate joiner</dd>
@@ -452,6 +499,7 @@ const SECT={
   <label><span class="sr">Choose season</span><select id="ssel">${SEASONS.map((s,i)=>`<option value="${i}">${s.n}: ${esc(s.name)}</option>`).join("")}</select></label></div><div id="sbody"></div></section>`,
  genres:()=>`<section class="band rv" id="genres" aria-labelledby="genres-h"><h2 id="genres-h" style="font-size:clamp(28px,3vw,36px);margin:0 0 20px">Browse by Genre <span style="color:var(--dim);font-weight:500;font-size:.55em">· the toolkit</span></h2>
   <div class="genres">${GENRES.map(g=>`<div class="gen" style="--c:${g[1]}"><h3 class="disp">${g[0]}</h3><ul class="chips">${g[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div></section>`,
+ resume:()=>HAS_CV?`<section class="band rv" id="resume" aria-labelledby="cv-h"><div class="resume"><div><div class="ep">Bonus feature</div><h2 class="bigh disp" id="cv-h">The Script</h2><p style="color:#d4d4d8">The full resume — every season, every Original, on one page.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn w" href="${CV}" target="_blank" rel="noopener">Open resume</a><a class="btn g" href="${CV}" download>Download PDF</a></div></div><iframe src="${CV}#view=FitH" title="Srajan Mishra resume" loading="lazy"></iframe></div></section>`:"",
  awards:()=>`<section class="band rv" id="awards" aria-labelledby="awards-h"><h2 id="awards-h" style="font-size:clamp(28px,3vw,36px);margin:0 0 20px">Awards & Recognition</h2>
   <div class="awards">${AWARDS.map(a=>`<div class="aw"><span class="ic" aria-hidden="true">${a[0]}</span><div><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div></div>`).join("")}</div></section>`
 };
@@ -472,7 +520,7 @@ function render(p){current=p;const P=PROFILES[p];
  const sel=$("#ssel");if(sel){renderSeason(0);sel.onchange=()=>renderSeason(+sel.value)}
  $("#copy").onclick=async e=>{try{await navigator.clipboard.writeText("09srajanmishra@gmail.com");e.target.textContent="Copied ✓"}catch{e.target.textContent="09srajanmishra@gmail.com"}};
  document.querySelectorAll(".rail").forEach(r=>{const t=r.querySelector(".track");r.querySelector(".l").onclick=()=>t.scrollBy({left:-t.clientWidth*.85,behavior:"smooth"});r.querySelector(".r").onclick=()=>t.scrollBy({left:t.clientWidth*.85,behavior:"smooth"})});
- reveal()}
+  fillPics();reveal()}
 
 function reveal(){const els=document.querySelectorAll(".rv:not(.in)");
  if(!("IntersectionObserver" in window)||reduce){els.forEach(e=>e.classList.add("in"));return}
@@ -496,6 +544,45 @@ function openShow(id){const s=byId(id);if(!s)return;lastFocus=document.activeEle
 modal.addEventListener("click",e=>{if(e.target===modal)modal.close()});
 modal.addEventListener("close",()=>{lastFocus&&lastFocus.focus&&lastFocus.focus()});
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){e.preventDefault();openShow(o.dataset.open)}});
+
+/* ============ photo, resume, chips, particles ============ */
+const PIC="assets/portrait.jpg",CV="assets/Srajan_Mishra_Resume.pdf";let HAS_PIC=false,HAS_CV=false;
+function fillPics(){if(!HAS_PIC)return;document.querySelectorAll("[data-pic]").forEach(e=>e.innerHTML=`<img src="${PIC}" alt="">`)}
+const probe=u=>fetch(u,{method:"HEAD"}).then(r=>r.ok).catch(()=>false);
+Promise.all([probe(PIC),probe(CV)]).then(([p,c])=>{HAS_PIC=p;HAS_CV=c;
+ if(p){$("#portFr").innerHTML=`<img src="${PIC}" alt="Srajan Mishra">`;const op=document.getElementById("openPic");if(op){op.innerHTML=`<img src="${PIC}" alt="">`;op.hidden=false}}
+ if(p||c)render(current)});
+const CH=[["Java","#ff4d3d"],["Kotlin","#a78bfa"],["Spring Boot","#3ddc97"],["GenAI","#ffb020"],["820 req/s","#38bdf8"],["Python","#ffb020"]];
+const CPOS=[[66,18],[86,12],[62,70],[90,62],[60,44],[88,84]];
+$("#chips").innerHTML=CH.map((c,i)=>`<span class="chip" style="left:${CPOS[i][0]}%;top:${CPOS[i][1]}%;--c:${c[1]};animation-delay:${-i*.8}s"><i>●</i> ${c[0]}</span>`).join("");
+{const bill=$("#top"),fr=$("#portFr");
+ if(!reduce&&matchMedia("(pointer:fine)").matches)bill.addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;fr.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*8}deg) translate(${x*12}px,${y*12}px)`});
+ const cv=$("#fx"),cx=cv.getContext("2d");let W,H,pts=[];
+ const size=()=>{const dp=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0);
+  pts=Array.from({length:Math.round(Math.min(90,W*H/14000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.3,v:Math.random()*.35+.08,a:Math.random()*.6+.2}))};
+ new ResizeObserver(size).observe(cv);
+ const tick=()=>{cx.clearRect(0,0,W,H);for(const p of pts){p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle=`rgba(255,${150+((p.x/W)*80|0)},90,${p.a})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!reduce)requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)}
+
+/* ============ play intro reel ============ */
+{const R=$("#reel");const SL=[
+ {c:"#ff4d3d",motif:"radar",id:"r0",t:"x",k:"Meet the lead",h:"Srajan Mishra",p:"Software Engineer from Indore. CSE graduate, BUIT Bhopal. Builds backends, distributed systems and GenAI tools — and proves they work."},
+ {c:"#ffb020",motif:"bars",id:"r1",t:"xx",k:"By the numbers",h:"820 req/s · 0 double-bookings",p:"k6 load test: 1,000 virtual users, p95 ~45 ms, 0.00% errors on the Distributed Flight System."},
+ ...SHOWS.map(s=>({...s,k:s.genre,h:s.t,p:s.logline})),
+ {c:"#a78bfa",motif:"wave",id:"r9",t:"xxx",k:"Season 5",h:"Cast me.",p:"Open to SDE, Backend, GenAI and Forward-Deployed roles. Immediate joiner · 09srajanmishra@gmail.com"}];
+ $("#rbars").innerHTML=SL.map(()=>"<span><i></i></span>").join("");
+ $("#rslides").innerHTML=SL.map((s,i)=>`<div class="sl"><div class="art">${art(s,1600,900,i+11)}</div><div><div class="kicker"><b>S</b> ${esc(s.k)}</div><h2 class="disp">${esc(s.h)}</h2><p>${esc(s.p)}</p></div></div>`).join("");
+ const D=5000;let i=0,t0=0,el=0,paused=false,raf,last;
+ const bars=[...R.querySelectorAll(".bars i")],sls=[...R.querySelectorAll(".sl")];
+ function go(n){if(n>=SL.length)return close();i=Math.max(0,n);el=0;sls.forEach((s,j)=>s.classList.toggle("on",j===i));bars.forEach((b,j)=>b.style.width=j<i?"100%":"0")}
+ function loop(t){if(!paused){el+=t-(last||t)}last=t;bars[i].style.width=Math.min(100,el/D*100)+"%";if(el>=D)go(i+1);if(R.classList.contains("on"))raf=requestAnimationFrame(loop)}
+ function open(){lastF=document.activeElement;R.classList.add("on");document.body.classList.add("locked");paused=false;$("#rpause").textContent="❚❚ Pause";go(0);last=0;raf=requestAnimationFrame(loop);$("#rclose").focus()}
+ let lastF;function close(){R.classList.remove("on");cancelAnimationFrame(raf);document.body.classList.remove("locked");lastF&&lastF.focus&&lastF.focus()}
+ const pause=()=>{paused=!paused;$("#rpause").textContent=paused?"▶ Play":"❚❚ Pause"};
+ $("#reelBtn").onclick=open;$("#rclose").onclick=close;$("#rnext").onclick=()=>go(i+1);$("#rprev").onclick=()=>go(i-1);$("#rpause").onclick=pause;
+ document.addEventListener("keydown",e=>{if(!R.classList.contains("on"))return;
+  if(e.key==="Escape")close();else if(e.key==="ArrowRight")go(i+1);else if(e.key==="ArrowLeft")go(i-1);else if(e.key===" "){e.preventDefault();pause()}});
+ window.__reel=open}
 
 /* ============ opening + profiles ============ */
 const openEl=$("#open"),whoEl=$("#who");
