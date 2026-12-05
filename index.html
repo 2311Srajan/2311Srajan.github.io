@@ -212,12 +212,12 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 
 /* portrait + particles */
 #fx{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
-.port{position:absolute;z-index:2;right:calc(var(--pad) + 2vw);top:50%;transform:translateY(-55%);width:clamp(240px,26vw,380px);aspect-ratio:4/5}
-.port .fr{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease-out;background:#18181b}
+.port{position:absolute;z-index:2;right:calc(var(--pad) + 3vw);top:50%;transform:translateY(-58%);width:clamp(240px,25vw,360px);aspect-ratio:1}
+.port .fr{position:absolute;inset:0;border-radius:50%;border:3px solid var(--red);overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease-out;background:#18181b}
 .port img{width:100%;height:100%;object-fit:cover;display:block}
 .port .ini{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(110px,12vw,170px);color:var(--red);background:radial-gradient(circle at 50% 30%,#2a1512,#0d0d10)}
-.port .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,12,.85),transparent 40%)}
-.port .cap{position:absolute;z-index:2;left:16px;bottom:14px;right:16px;font-size:14px;color:#e4e4e7}
+.port .fr{box-shadow:0 0 0 10px rgba(255,77,61,.12),0 0 90px rgba(255,77,61,.35),0 40px 90px -20px rgba(0,0,0,.9)}
+.port .cap{position:absolute;z-index:2;left:0;right:0;top:calc(100% + 18px);text-align:center;font-size:14px;color:#e4e4e7}
 .port .cap b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-size:30px;font-weight:400;line-height:1;color:#fff}
 .chip{position:absolute;z-index:3;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(20,20,24,.85);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);white-space:nowrap;animation:bob 5s ease-in-out infinite}
 .chip i{font-style:normal;color:var(--c)}
@@ -244,12 +244,13 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 #reel p{font-size:clamp(17px,2vw,22px);color:#e4e4e7;margin:0}
 #reel .rc{position:absolute;z-index:3;bottom:20px;right:20px;display:flex;gap:8px}
 #reel .rc button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:6px;padding:10px 14px;cursor:pointer;font-size:14px}
-.reel-btn{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:600}
+.reel-btn{white-space:nowrap;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:600}
 /* resume */
 .resume{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:center}
 .resume iframe{width:100%;aspect-ratio:1/1.3;border:1px solid var(--line);border-radius:8px;background:#fff}
 @media (max-width:1000px){.port,.chip{display:none}}
-@media (max-width:900px){.resume{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.resume{grid-template-columns:minmax(0,1fr)}.resume iframe{display:none}}
+nav .l.gh{display:block}@media (max-width:560px){nav .l.gh{display:none}nav{gap:12px}}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -298,7 +299,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
  <a class="logo disp" href="#top">SRAJAN</a>
  <a class="l" href="#top">Home</a><a class="l" href="#originals">Originals</a><a class="l" href="#seasons">Seasons</a><a class="l" href="#genres">Skills</a><a class="l" href="#finale">Contact</a>
  <div class="sp">
-  <a class="l" href="https://github.com/2311Srajan" style="display:block">GitHub</a>
+  <a class="l gh" href="https://github.com/2311Srajan">GitHub</a>
   <button class="reel-btn" id="reelBtn" type="button">▶ Play Intro</button>
   <button class="who-btn" id="whoBtn" type="button" aria-label="Switch profile"><span id="whoAv"></span><span class="nm" id="whoNm"></span> ▾</button>
  </div>
@@ -311,8 +312,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
  <div id="chips" aria-hidden="true"></div>
  <div class="info" id="billInfo" aria-live="polite"></div>
  <div class="dots" id="dots" role="group" aria-label="Featured Originals"></div>
- <div class="maturity">U/A · Built for production</div>
-</header>
+ </header>
 
 <main id="main"></main>
 
@@ -334,7 +334,7 @@ const SHOWS=[
   logline:"Paste a messy SAP support ticket. Get the module, a P1–P4 priority, the right runbook and a draft reply — and a human stays in charge of every decision.",
   d:["A triage copilot for SAP L1/L2 support. It suggests the SAP module, priority and a confidence score, surfaces the matching runbook with T-codes and the three most similar past tickets, and drafts a reply. Non-SAP requests (laptop, Wi-Fi, leave) are routed away from the runbooks.",
      "Python powers the search engine, FastAPI service and evaluation scripts; a TypeScript dashboard runs the same engine right in the browser. An optional Gemini tool-calling agent works on redacted input with read-only tools. Approved and edited tickets flow back into the index."],
-  k:[["1.3 ms","p95 triage latency"],["77.3%","accuracy above threshold"],["60","held-out eval tickets"]],
+  k:[["77.3%","accuracy above threshold"],["1.3 ms","p95 triage latency"],["118","tests · pytest + Vitest"]],
   honest:"Evaluated on 60 held-out synthetic tickets: 63.5% correct module, 65.4% correct priority, 55.8% correct runbook. Small test set, wide intervals — reported as-is.",
   s:["Python","FastAPI","TypeScript","TF-IDF search","Gemini tool calling","Docker","pytest"],
   live:"https://2311srajan.github.io/ERP-Incident-Copilot/",code:GH+"ERP-Incident-Copilot",prog:88},
@@ -345,19 +345,19 @@ const SHOWS=[
   k:[["820","req/s peak (k6)"],["~45 ms","p95 latency"],["0.00%","errors at 1,000 VUs"]],
   s:["Kotlin","Spring Boot","PostgreSQL","Docker Compose","GitHub Actions","k6","JUnit"],
   live:"https://2311srajan.github.io/Distributed-Flight-System/",code:GH+"Distributed-Flight-System",prog:72},
- {id:"waitless",t:"Waitless AI",genre:"ML · Healthcare Queues",year:"2026",c:"#3ddc97",motif:"queue",img:"assets/featured-waitless-ai.png",
+ {id:"waitless",t:"Waitless AI",genre:"ML · Healthcare Queues",year:"2026",c:"#3ddc97",motif:"queue",
   logline:"Every hospital waiting room asks the same question: how long? This one answers it.",
-  d:["Queue intelligence for clinics and hospitals. Staff update the queue; a Python ML service estimates each patient's wait from people ahead, service rate, time open, day and hour.",
-     "React dashboard and a Flutter mobile client sit on a Spring Boot REST API with PostgreSQL, all in Docker Compose. Cypress and Selenium suites cover dashboard, queue and prediction flows."],
-  k:[["9.23 ms","API p95"],["25+","automated test cases"],["2","clients · web + Flutter"]],
+  d:["Queue intelligence for hospitals and offices. Instead of one guess it predicts a wait range (P10 to P90, Monte Carlo) and the best time to visit. A Gemini agent answers in Hindi or English using 4 read-only, grounded tools, with an accuracy dashboard (MAE, bias) and a digital-twin scenario lab.",
+     "React frontend over Spring Boot and a Python FastAPI service, all in Docker. A responsible-AI policy covers data minimisation and no clinical advice."],
+  k:[["8.58 ms","API p95 (k6)"],["0 / 221","failed requests"],["22","automated tests"]],
   honest:"A portfolio system — not integrated with a live hospital and not clinically validated.",
-  s:["React","Flutter","Spring Boot","Python ML","PostgreSQL","Docker","Cypress","Selenium"],
+  s:["React","Spring Boot","Python FastAPI","Gemini agent","Monte Carlo","Docker","k6"],
   live:"https://2311srajan.github.io/Waitless-AI/",code:GH+"Waitless-AI",prog:64},
- {id:"bol",t:"BolRegister",genre:"Voice AI · Public Health",year:"2026",c:"#a78bfa",motif:"wave",img:"assets/featured-bolregister.png",
+ {id:"bol",t:"BolRegister",genre:"Voice AI · Public Health",year:"2026",c:"#a78bfa",motif:"wave",
   logline:"An ASHA worker speaks one sentence. A full maternal health record writes itself.",
-  d:["Speak in Hindi, Hinglish or English and get a structured maternal & newborn record, read back aloud for confirmation. A rule-based parser is cross-checked by Gemini.",
+  d:["Speak one sentence in Hindi, Hinglish or English and get a structured visit record, read back aloud. It flags risky readings and schedules follow-ups. Extraction runs on-device with a Gemini cross-check, and uncertain fields block saving until the worker confirms.",
      "Privacy first: names and phone numbers are stripped before anything reaches the LLM. Built solo for Scaler's Build for Bharat hackathon — cleared Round 1 and shipped a live Round 2 build."],
-  k:[["19/19","tests passing"],["3","languages"],["Round 1","cleared · solo"]],
+  k:[["99.0%","field accuracy · 24 held-out notes"],["0","name leaks to the model"],["26","tests · works offline"]],
   s:["JavaScript","Gemini / Gemini Nano","Web Speech API","Cloudflare Workers","PWA"],
   live:"https://2311srajan.github.io/bolregister/",code:GH+"bolregister",prog:80}
 ];
@@ -408,7 +408,7 @@ const SEASONS=[
        ["Break It Before They Do","Manual testing and defect fixing ahead of releases.","ticket"]]},
  {n:"Season 3",name:"Systems at Scale",yr:"2026",d:"Building things that have to survive real load — and proving it with numbers.",
   eps:[["1,000 Users, Zero Double-Bookings","Distributed Flight System: Kotlin microservices, k6 load tests, CI on every push.","flight"],
-       ["How Long Is the Wait?","Waitless AI: ML wait-time predictions, React + Flutter clients, Cypress & Selenium suites.","waitless"],
+       ["How Long Is the Wait?","Waitless AI: P10–P90 wait-time ranges, a grounded Gemini agent and a digital-twin scenario lab.","waitless"],
        ["Risky Business","Credit-risk pipeline across Hive, SAS, R and VBA — AUC 0.842.","credit"]]},
  {n:"Season 4",name:"Build for Bharat",yr:"Nov 2026 – now",d:"GenAI for real people and real ops teams. Also: M.Tech in CSE at Global University Institute of Technology, Gwalior (2026 – 2028).",
   eps:[["Bol, Aur Likh Jaye","BolRegister: voice-first ASHA register — solo, cleared Round 1 of Scaler's Build for Bharat.","bol"],
@@ -494,7 +494,7 @@ const SECT={
    <dt>Starring</dt><dd>Srajan Mishra</dd><dt>Role</dt><dd>Software Engineer · Backend · GenAI</dd>
    <dt>Filmed in</dt><dd>Indore, India — open to relocation</dd><dt>Availability</dt><dd style="color:var(--grn)">● Immediate joiner</dd>
    <dt>Shifts</dt><dd>Day or night</dd><dt>Languages</dt><dd>English · Hindi</dd></dl></aside></div>
-  <div class="stats"><div><b>820</b><span>req/s peak · Flight System</span></div><div><b>9.23ms</b><span>p95 · Waitless AI API</span></div><div><b>0.842</b><span>AUC · Credit Risk</span></div><div><b>4</b><span>Originals streaming live</span></div></div></section>`,
+  <div class="stats"><div><b>820</b><span>req/s peak · Flight System</span></div><div><b>99.0%</b><span>field accuracy · BolRegister</span></div><div><b>0.842</b><span>AUC · Credit Risk</span></div><div><b>4</b><span>Originals streaming live</span></div></div></section>`,
  seasons:()=>`<section class="band rv" id="seasons" aria-labelledby="seasons-h"><div class="seasons-head"><h2 id="seasons-h">Episodes</h2>
   <label><span class="sr">Choose season</span><select id="ssel">${SEASONS.map((s,i)=>`<option value="${i}">${s.n}: ${esc(s.name)}</option>`).join("")}</select></label></div><div id="sbody"></div></section>`,
  genres:()=>`<section class="band rv" id="genres" aria-labelledby="genres-h"><h2 id="genres-h" style="font-size:clamp(28px,3vw,36px);margin:0 0 20px">Browse by Genre <span style="color:var(--dim);font-weight:500;font-size:.55em">· the toolkit</span></h2>
