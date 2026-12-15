@@ -148,7 +148,7 @@ footer a{color:#cfd6ff}
       </div>
       <div class="facts">
         <div class="stat"><b>7</b><span>live projects</span></div>
-        <div class="stat"><b>1,000</b><span>concurrent users load-tested</span></div>
+        <div class="stat"><b>50 → 1</b><span>threads to bookings, same seat</span></div>
         <div class="stat"><b>Round 1</b><span>cleared, Build for Bharat</span></div>
         <div class="stat"><b>Anywhere</b><span>in India, can join immediately</span></div>
       </div>
@@ -222,15 +222,15 @@ const PROJECTS = [
   honest:"Evaluated on 60 held-out synthetic tickets: 55.8% correct runbook overall. Small test set, reported as-is.",
   live:"https://2311srajan.github.io/ERP-Incident-Copilot/", code:GH+"ERP-Incident-Copilot"},
  {id:"flight", t:"Distributed Flight System", genre:"Backend · Distributed Systems", c:"#38bdf8",
-  log:"1,000 virtual users storm the booking service. Not a single seat gets sold twice.",
+  log:"Fifty threads race for one seat. Exactly one gets it.",
   d:"Microservices for flight booking and tracking. The Kotlin + Spring Boot booking service on PostgreSQL prevents double-bookings, proven by a CI test where 50 concurrent requests produce exactly one booking. Docker Compose runs the services; GitHub Actions runs CI.",
-  k:[["820","req/s peak (k6)"],["~45 ms","p95 latency"],["0.00%","errors at 1,000 VUs"]],
+  k:[["50","threads, same seat"],["1","booking succeeds"],["49","rejected"]],
   s:["Kotlin","Spring Boot","PostgreSQL","Docker Compose","GitHub Actions","k6"],
   live:"https://2311srajan.github.io/Distributed-Flight-System/", code:GH+"Distributed-Flight-System"},
  {id:"waitless", t:"Waitless AI", genre:"ML · Healthcare Queues", c:"#3ddc97",
   log:"Every waiting room asks the same question: how long? This one answers it.",
   d:"Queue intelligence for hospitals and offices. It predicts a wait range (P10 to P90, Monte Carlo) and the best time to visit. A Gemini agent answers in Hindi or English with grounded, read-only tools. React over Spring Boot and a Python FastAPI service, all in Docker.",
-  k:[["8.58 ms","API p95 (k6)"],["0 / 221","failed requests"],["22","automated tests"]],
+  k:[["8.58 ms","API p95 (k6)"],["0 / 221","failed requests"],["53","automated tests"]],
   s:["React","Spring Boot","Python FastAPI","Gemini agent","Docker","k6"],
   honest:"A portfolio system: not connected to a live hospital and not clinically validated.",
   live:"https://2311srajan.github.io/Waitless-AI/", code:GH+"Waitless-AI"},

@@ -339,17 +339,17 @@ const SHOWS=[
   s:["Python","FastAPI","TypeScript","TF-IDF search","Gemini tool calling","Docker","pytest"],
   live:"https://2311srajan.github.io/ERP-Incident-Copilot/",code:GH+"ERP-Incident-Copilot",prog:88},
  {id:"flight",t:"Distributed Flight System",genre:"Backend · Distributed Systems",year:"2026",c:"#38bdf8",motif:"radar",img:"assets/featured-distributed-flight-system.png",
-  logline:"1,000 virtual users storm the booking service. Not a single seat gets sold twice.",
+  logline:"Fifty threads race for one seat. Exactly one gets it.",
   d:["A microservices flight booking and tracking platform. The Kotlin + Spring Boot booking service on PostgreSQL guarantees no double-bookings — proven by a CI test where 50 concurrent requests produce exactly one booking.",
      "Docker Compose orchestrates the services and GitHub Actions runs CI. The Aasmaan web app on top adds live aircraft over India, seat-map booking and a Hindi/English AI copilot."],
-  k:[["820","req/s peak (k6)"],["~45 ms","p95 latency"],["0.00%","errors at 1,000 VUs"]],
+  k:[["50","threads, same seat"],["1","booking succeeds"],["49","rejected"]],
   s:["Kotlin","Spring Boot","PostgreSQL","Docker Compose","GitHub Actions","k6","JUnit"],
   live:"https://2311srajan.github.io/Distributed-Flight-System/",code:GH+"Distributed-Flight-System",prog:72},
  {id:"waitless",t:"Waitless AI",genre:"ML · Healthcare Queues",year:"2026",c:"#3ddc97",motif:"queue",
   logline:"Every hospital waiting room asks the same question: how long? This one answers it.",
   d:["Queue intelligence for hospitals and offices. Instead of one guess it predicts a wait range (P10 to P90, Monte Carlo) and the best time to visit. A Gemini agent answers in Hindi or English using 4 read-only, grounded tools, with an accuracy dashboard (MAE, bias) and a digital-twin scenario lab.",
      "React frontend over Spring Boot and a Python FastAPI service, all in Docker. A responsible-AI policy covers data minimisation and no clinical advice."],
-  k:[["8.58 ms","API p95 (k6)"],["0 / 221","failed requests"],["22","automated tests"]],
+  k:[["8.58 ms","API p95 (k6)"],["0 / 221","failed requests"],["53","automated tests"]],
   honest:"A portfolio system — not integrated with a live hospital and not clinically validated.",
   s:["React","Spring Boot","Python FastAPI","Gemini agent","Monte Carlo","Docker","k6"],
   live:"https://2311srajan.github.io/Waitless-AI/",code:GH+"Waitless-AI",prog:64},
@@ -407,7 +407,7 @@ const SEASONS=[
        ["Front of House","Frontend work on product features shipped to real users.","weather"],
        ["Break It Before They Do","Manual testing and defect fixing ahead of releases.","ticket"]]},
  {n:"Season 3",name:"Systems at Scale",yr:"2026",d:"Building things that have to survive real load — and proving it with numbers.",
-  eps:[["1,000 Users, Zero Double-Bookings","Distributed Flight System: Kotlin microservices, k6 load tests, CI on every push.","flight"],
+  eps:[["50 Threads, One Seat, One Booking","Distributed Flight System: Kotlin microservices, a database-enforced seat lock, CI on every push.","flight"],
        ["How Long Is the Wait?","Waitless AI: P10–P90 wait-time ranges, a grounded Gemini agent and a digital-twin scenario lab.","waitless"],
        ["Risky Business","Credit-risk pipeline across Hive, SAS, R and VBA — AUC 0.842.","credit"]]},
  {n:"Season 4",name:"Build for Bharat",yr:"Nov 2026 – now",d:"GenAI for real people and real ops teams.",
@@ -420,7 +420,7 @@ const GENRES=[["Languages","#ff4d3d",["Java","Kotlin","Python","C++","JavaScript
  ["AI & Data","#a78bfa",["PyTorch","TensorFlow","scikit-learn","Hugging Face","GPT-4 / Gemini APIs","Power BI","Tableau"]],
  ["Cloud & Quality","#3ddc97",["Docker","Kubernetes","AWS EC2","Azure","GitHub Actions","Linux","k6","Cypress","Selenium"]]];
 const AWARDS=[["🏆","Build for Bharat — Round 1 cleared","Scaler hackathon, solo entry with BolRegister (2026)"],
- ["⚡","820 req/s, 0.00% errors","k6 load test on the Distributed Flight System"],
+ ["⚡","50 threads, 1 seat, 1 booking","Concurrency test on the Distributed Flight System, run in CI"],
  ["🎓","McKinsey Forward Program","Problem-solving & professional skills"],
  ["🤖","TataGen AI certification","Generative AI fundamentals"],
  ["📊","Data Analytics · Excel · SQL","Certifications"],
@@ -487,14 +487,14 @@ const SECT={
  top:()=>rail("top","Top 5 Picks for Hiring Teams Today","Ranked",[...SHOWS,MORE[0]].map((s,i)=>`<button class="top" type="button" data-open="${s.id}" aria-label="Number ${i+1}: ${esc(s.t)}"><span class="n" aria-hidden="true">${i+1}</span><span class="pst">${art(s,400,600,2)}<span class="disp">${esc(s.t)}</span></span></button>`).join("")),
  pilot:()=>`<section class="band rv" id="pilot" aria-labelledby="pilot-h"><div class="pilot"><div>
   <div class="pcast"><span class="av2" data-pic>SM</span><div class="ep">S1 · E1 — The Pilot</div></div><h2 class="bigh disp" id="pilot-h">Previously, on Srajan…</h2>
-  <p>A CSE graduate from Bhopal who'd rather prove a system works than claim it does. I build backends that stay fast and correct under real traffic — a booking platform that held 820 req/s with zero double-bookings, an ML service that predicts hospital wait times, and GenAI tools for frontline health workers and SAP support desks.</p>
+  <p>A CSE graduate from Bhopal who'd rather prove a system works than claim it does. I build backends that stay fast and correct under real traffic — a booking platform where 50 threads race for one seat and exactly one wins, an ML service that predicts hospital wait times, and GenAI tools for frontline health workers and SAP support desks.</p>
   <p>Every project here is live. Press play, then read the code.</p>
   <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn w" href="#originals">${playIco}Watch the Originals</a><button class="btn g" type="button" onclick="__reel()">▶ Play Intro</button><a class="btn g" href="https://linkedin.com/in/srajanmishra23" target="_blank" rel="noopener">LinkedIn</a></div></div>
   <aside class="cast" aria-label="Cast & details"><dl>
    <dt>Starring</dt><dd>Srajan Mishra</dd><dt>Role</dt><dd>Software Engineer · Backend · GenAI</dd>
    <dt>Filmed in</dt><dd>Indore, India — open to relocation</dd><dt>Availability</dt><dd style="color:var(--grn)">● Immediate joiner</dd>
    <dt>Shifts</dt><dd>Day or night</dd><dt>Languages</dt><dd>English · Hindi</dd></dl></aside></div>
-  <div class="stats"><div><b>820</b><span>req/s peak · Flight System</span></div><div><b>99.0%</b><span>field accuracy · BolRegister</span></div><div><b>0.842</b><span>AUC · Credit Risk</span></div><div><b>4</b><span>Originals streaming live</span></div></div></section>`,
+  <div class="stats"><div><b>50 → 1</b><span>threads to bookings · Flight System</span></div><div><b>99.0%</b><span>field accuracy · BolRegister</span></div><div><b>0.842</b><span>AUC · Credit Risk</span></div><div><b>4</b><span>Originals streaming live</span></div></div></section>`,
  seasons:()=>`<section class="band rv" id="seasons" aria-labelledby="seasons-h"><div class="seasons-head"><h2 id="seasons-h">Episodes</h2>
   <label><span class="sr">Choose season</span><select id="ssel">${SEASONS.map((s,i)=>`<option value="${i}">${s.n}: ${esc(s.name)}</option>`).join("")}</select></label></div><div id="sbody"></div></section>`,
  genres:()=>`<section class="band rv" id="genres" aria-labelledby="genres-h"><h2 id="genres-h" style="font-size:clamp(28px,3vw,36px);margin:0 0 20px">Browse by Genre <span style="color:var(--dim);font-weight:500;font-size:.55em">· the toolkit</span></h2>
@@ -552,7 +552,7 @@ const probe=u=>fetch(u,{method:"HEAD"}).then(r=>r.ok).catch(()=>false);
 Promise.all([probe(PIC),probe(CV)]).then(([p,c])=>{HAS_PIC=p;HAS_CV=c;
  if(p){$("#portFr").innerHTML=`<img src="${PIC}" alt="Srajan Mishra">`;const op=document.getElementById("openPic");if(op){op.innerHTML=`<img src="${PIC}" alt="">`;op.hidden=false}}
  if(p||c)render(current)});
-const CH=[["Java","#ff4d3d"],["Kotlin","#a78bfa"],["Spring Boot","#3ddc97"],["GenAI","#ffb020"],["820 req/s","#38bdf8"],["Python","#ffb020"]];
+const CH=[["Java","#ff4d3d"],["Kotlin","#a78bfa"],["Spring Boot","#3ddc97"],["GenAI","#ffb020"],["PostgreSQL","#38bdf8"],["Python","#ffb020"]];
 const CPOS=[[66,18],[86,12],[62,70],[90,62],[60,44],[88,84]];
 $("#chips").innerHTML=CH.map((c,i)=>`<span class="chip" style="left:${CPOS[i][0]}%;top:${CPOS[i][1]}%;--c:${c[1]};animation-delay:${-i*.8}s"><i>●</i> ${c[0]}</span>`).join("");
 {const bill=$("#top"),fr=$("#portFr");
@@ -567,7 +567,7 @@ $("#chips").innerHTML=CH.map((c,i)=>`<span class="chip" style="left:${CPOS[i][0]
 /* ============ play intro reel ============ */
 {const R=$("#reel");const SL=[
  {c:"#ff4d3d",motif:"radar",id:"r0",t:"x",k:"Meet the lead",h:"Srajan Mishra",p:"Software Engineer from Indore. CSE graduate, BUIT Bhopal. Builds backends, distributed systems and GenAI tools — and proves they work."},
- {c:"#ffb020",motif:"bars",id:"r1",t:"xx",k:"By the numbers",h:"820 req/s · 0 double-bookings",p:"k6 load test: 1,000 virtual users, p95 ~45 ms, 0.00% errors on the Distributed Flight System."},
+ {c:"#ffb020",motif:"bars",id:"r1",t:"xx",k:"By the numbers",h:"50 threads · 1 booking",p:"CI test on the Distributed Flight System: 50 threads book the same seat at once, and exactly one succeeds."},
  ...SHOWS.map(s=>({...s,k:s.genre,h:s.t,p:s.logline})),
  {c:"#a78bfa",motif:"wave",id:"r9",t:"xxx",k:"Season 5",h:"Cast me.",p:"Open to SDE, Backend, GenAI and Forward-Deployed roles. Immediate joiner · 09srajanmishra@gmail.com"}];
  $("#rbars").innerHTML=SL.map(()=>"<span><i></i></span>").join("");
