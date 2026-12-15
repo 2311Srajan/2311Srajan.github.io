@@ -147,7 +147,7 @@ footer a{color:#cfd6ff}
         </div>
       </div>
       <div class="facts">
-        <div class="stat"><b>6</b><span>live projects</span></div>
+        <div class="stat"><b>7</b><span>live projects</span></div>
         <div class="stat"><b>1,000</b><span>concurrent users load-tested</span></div>
         <div class="stat"><b>Round 1</b><span>cleared, Build for Bharat</span></div>
         <div class="stat"><b>Anywhere</b><span>in India, can join immediately</span></div>
@@ -239,7 +239,14 @@ const PROJECTS = [
   d:"Speak in Hindi, Hinglish or English and get a structured visit record, read back aloud. It flags risky readings and schedules follow-ups. Names and phone numbers are stripped before anything reaches the LLM. Built solo for Scaler's Build for Bharat; cleared Round 1.",
   k:[["99.0%","field accuracy, 24 held-out notes"],["0","name leaks to the model"],["26","tests, works offline"]],
   s:["JavaScript","Gemini","Web Speech API","Cloudflare Workers","PWA"],
-  live:"https://2311srajan.github.io/bolregister/", code:GH+"bolregister"}
+  live:"https://2311srajan.github.io/bolregister/", code:GH+"bolregister"},
+ {id:"router", t:"Mini Router", genre:"C++ · Networking · Systems", c:"#f59e0b",
+  log:"Cut a link. Watch every router find another way.",
+  d:"A routing simulator in C++17, modelled on OSPF and RIP. Each router runs in its own thread and floods link-state updates through message queues, then picks paths with Dijkstra and forwards with longest-prefix match in a binary trie. The live demo runs the routing code in your browser through WebAssembly.",
+  k:[["9 / 9","C++ tests passing"],["5,000","random prefixes checked"],["0","data races found by ThreadSanitizer"]],
+  s:["C++17","Multi-threading","CMake","WebAssembly","GitHub Actions"],
+  honest:"A learning project: it models the ideas and does not speak the real OSPF or RIP protocols.",
+  live:"https://2311srajan.github.io/mini-router/", code:GH+"mini-router"}
 ];
 const MORE = [
  {t:"Credit Risk Analytics", g:"Data · Risk Modelling", c:"#f472b6", p:"100,000 accounts across Hive, SAS, R and Excel VBA. AUC 0.842, Gini 0.684.", u:GH+"Credit-Risk-Analytics-Pipeline"},
